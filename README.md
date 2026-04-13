@@ -13,7 +13,7 @@ Displays the current task, next step, or status in the GNOME top panel so you st
 ## Install
 
 ```sh
-git clone https://github.com/mlovelace/claudetalk.git
+git clone https://github.com/mrmountainlove/claudetalk.git
 cd claudetalk
 ./install.sh
 ```
