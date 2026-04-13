@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# panel-msg — Update GNOME Shell top-bar message via Simple Message extension
+# Usage:
+#   panel-msg current "Building business capability framework"
+#   panel-msg next    "Update SRS with BCF changes"
+#   panel-msg wait    "Review proposed architecture before I proceed"
+#   panel-msg done    "BCF complete — 4 of 7 tasks finished"
+#   panel-msg clear
+#   panel-msg raw     "Any raw text you want"
+
+DCONF_KEY="/org/gnome/shell/extensions/simple-message/message"
+
+mode="${1:-clear}"
+shift
+text="$*"
+
+case "$mode" in
+  current|now|c)
+    msg=">>> ${text}"
+    ;;
+  next|n)
+    msg="Next >>> ${text}"
+    ;;
+  wait|ask|w)
+    msg="??? ${text}"
+    ;;
+  done|d)
+    msg="--- ${text}"
+    ;;
+  clear)
+    msg=""
+    ;;
+  raw|r)
+    msg="${text}"
+    ;;
+  *)
+    # If no mode keyword, treat the whole thing as a current task
+    msg=">>> ${mode} ${text}"
+    ;;
+esac
+
+dconf write "${DCONF_KEY}" "'${msg}'"
